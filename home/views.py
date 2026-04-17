@@ -8,7 +8,7 @@ def RedirectHomeView(request):
     '''
     Redirect url from '/' to '/home/'
     '''
-    return redirect('home')
+    return redirect('favourite-products')
 
 class HomeView(ListView):
     '''

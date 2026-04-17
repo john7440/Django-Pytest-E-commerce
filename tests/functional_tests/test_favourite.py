@@ -1,12 +1,13 @@
 from selenium import webdriver
-from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.common.by import By
+
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.urls import reverse
 
 
 class TestHome(StaticLiveServerTestCase):
     def setUp(self):
-        self.browser = webdriver.Chrome("tests/functional_tests/chromedriver")
+        self.browser = webdriver.Chrome()
 
     def tearDown(self):
         self.browser.close()
@@ -14,31 +15,31 @@ class TestHome(StaticLiveServerTestCase):
     def signup(self):
         self.browser.get(self.live_server_url + reverse("signup"))
 
-        fname = self.browser.find_element_by_id("fname")
+        fname = self.browser.find_element(By.ID,"fname")
         fname.send_keys("Ranga")
-        lname = self.browser.find_element_by_id("lname")
+        lname = self.browser.find_element(By.ID,"lname")
         lname.send_keys("Gonnage")
-        username = self.browser.find_element_by_id("username")
+        username = self.browser.find_element(By.ID,"username")
         username.send_keys("rgonnage")
-        email = self.browser.find_element_by_id("email")
+        email = self.browser.find_element(By.ID,"email")
         email.send_keys("test@test.com")
-        password1 = self.browser.find_element_by_id("pass")
+        password1 = self.browser.find_element(By.ID,"pass")
         password1.send_keys("ranga12345")
-        password2 = self.browser.find_element_by_id("re_pass")
+        password2 = self.browser.find_element(By.ID,"re_pass")
         password2.send_keys("ranga12345")
-        agree_term = self.browser.find_element_by_id("agree-term")
+        agree_term = self.browser.find_element(By.ID,"agree-term")
         agree_term.click()
-        signup = self.browser.find_element_by_id("signup")
+        signup = self.browser.find_element(By.ID,"signup")
         signup.click()
 
     def signin(self):
         self.signup()
 
-        username = self.browser.find_element_by_id("your_name")
+        username = self.browser.find_element(By.ID,"your_name")
         username.send_keys("rgonnage")
-        password = self.browser.find_element_by_id("your_pass")
+        password = self.browser.find_element(By.ID,"your_pass")
         password.send_keys("ranga12345")
-        signin = self.browser.find_element_by_id("signin")
+        signin = self.browser.find_element(By.ID,"signin")
         signin.click()
 
     def test_home_with_logged_user(self):
