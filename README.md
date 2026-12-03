@@ -1,69 +1,38 @@
-[![forthebadge](https://forthebadge.com/images/badges/made-with-python.svg)](https://forthebadge.com) [![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com)
-# Django-Test-Project
+# Django-Pytest-E-commerce
 
-Ce projet a été implémenté dans le but de s'entrainer aux différentes formes de tests. Le code source contient un projet Django(un mini site e-commerce). Vous pourrez ainsi développer l'ensemble des scénarios nécessaires afin de tester l'ensemble du code source. À noter que des propositions de corrections sont mises à disposition dans différentes branches du répertoire.
+Mini-site e-commerce Django utilisé pour pratiquer les tests. L’application permet de parcourir un catalogue, de gérer un profil utilisateur et d’ajouter des produits aux favoris.
 
-## Pré-requis
+## Installation locale
 
-* Installer Python 3 : [Téléchargement Python 3](https://www.python.org/downloads/)
-* Installer git : [Téléchargement Git](https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-Installation-de-Git)
+Les dépendances de `master` sont celles d’un exercice historique, notamment Django 3.2.5. Utiliser un environnement virtuel dédié ; Python 3.9 est un point de départ pour les versions d’origine, pas une recommandation pour un nouveau projet.
 
-## Installation
-
-### 1. Télécharger le projet sur votre répertoire local : 
-```
-git clone git@github.com:OpenClassrooms-Student-Center/4425126-testing-python-django.git 
-cd 4425126-testing-python-django
-```
-### 2. Mettre en place un environnement virtuel :
-* Créer l'environnement virtuel: `python -m venv venv`
-* Activer l'environnement virtuel :
-    * Windows : `venv\Scripts\activate.bat`
-    * Unix/MacOS : `source venv/bin/activate`
-    
-### 3. Installer les dépendances du projet
-```
-pip install -r requirements.txt
+```bash
+git clone https://github.com/john7440/Django-Pytest-E-commerce.git
+cd Django-Pytest-E-commerce
+python -m venv .venv
 ```
 
-## Démarrage
-* Lancer le serveur à l'aide de la commande suivante : 
-`python manage.py runserver`
+Activer avec `./.venv/Scripts/Activate.ps1` sous PowerShell ou `source .venv/bin/activate` sous Linux/macOS. Puis, depuis la racine :
 
-## Corrections
-
-1. Proposition de correction pour les tests unitaires avec Pytest :
-```
-git checkout pytest-test
-pytest
+```bash
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
 ```
 
-2. Proposition de correction pour les tests unitaires avec des fixtures :
-```
-git checkout fixture-test
-pytest
-```
+Le site est disponible sur <http://127.0.0.1:8000/>. Une base SQLite est déjà versionnée ; conserver une copie si les données d’exemple doivent rester intactes.
 
-3. Proposition de correction pour les tests unitaires avec des classes :
-```
-git checkout class-test
-pytest
-```
+## Tests par branche
 
-4. Proposition de correction pour les tests d'intégration :
-```
-git checkout integration-test
-pytest
-```
+| Branche | Scénarios | Commande |
+| --- | --- | --- |
+| `pytest-test` | Modèles, formulaires, routes et vues | `python -m pytest` |
+| `fixture-test` | Scénarios pytest utilisant des fixtures | `python -m pytest` |
+| `integration-test` | Accueil, favoris et utilisateurs | `python -m pytest` |
+| `functional-test` | Parcours dans le navigateur avec Selenium | `python manage.py test` |
 
-5. Proposition de correction pour les tests fonctionnels (N'oubliez pas de télécharger le webdriver) : 
-```
-git checkout functional-test
-python manage.py test
-```
+Choisir la branche avec `git switch <branche>` et installer les dépendances de cette branche dans un environnement séparé. Pour `functional-test`, prévoir Chrome et un ChromeDriver compatible, disponible dans le `PATH`.
 
-6. Proposition de correction pour les tests de performance: 
-```
-git checkout performance-test
-locust
-```
+## Origine
+
+Adapté du [projet d’exercices OpenClassrooms](https://github.com/OpenClassrooms-Student-Center/4425126-testing-python-django). Ce dépôt contient les quatre branches listées ci-dessus ; `class-test` et `performance-test` ne sont pas disponibles ici.
